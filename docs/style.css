@@ -1,0 +1,64 @@
+/* Справочник VClient. Все шрифты и ресурсы доступны без подключения к сети. */
+html {
+  --ink: #172f46;
+  --secondary: #425e70;
+  --accent: #006c70;
+  --border: #d3e2e8;
+  --faint: #f3f8fa;
+  --font-family-normal: "Segoe UI", "DejaVu Sans", sans-serif;
+  --font-family-monospace: Consolas, "DejaVu Sans Mono", monospace;
+}
+body, table, div, p, dl { font-family: var(--font-family-normal); }
+body, div.contents { color: var(--ink); }
+#titlearea { background: #12324b; border: 0; border-top: 4px solid #23b4aa; }
+#projectalign { padding: 11px 22px 13px; }
+#projectname { color: #fff; font: bold 26px/1.25 var(--font-family-normal); }
+#projectnumber { color: #7de6d7; font: 600 14px var(--font-family-normal); margin-left: 9px; }
+#projectbrief { color: #d3e9f4; font: 14px/1.6 var(--font-family-normal); }
+div.header { background: var(--faint); border-bottom: 1px solid var(--border); }
+div.headertitle { padding: 14px 22px; }
+div.title { color: var(--ink); font: bold 23px/1.35 var(--font-family-normal); margin: 0; }
+div.contents { margin: 20px 24px 36px; }
+.textblock { max-width: 1150px; }
+.textblock p, .textblock li, .memdoc p, .memdoc dd { line-height: 1.6; }
+.textblock p, .textblock li { font-size: 15px; }
+.textblock ul, .textblock ol { padding-left: 25px; }
+.textblock li { margin-bottom: 5px; }
+.textblock li::marker { color: var(--accent); font-weight: bold; }
+.textblock h1, .textblock h2, h2.groupheader {
+  margin: 26px 0 12px; color: var(--ink); font-weight: 600; line-height: 1.35;
+}
+.textblock h1 { font-size: 20px; }
+.textblock h2 { font-size: 17px; }
+div.contents a.el, div.contents a.el:visited { color: var(--accent); }
+div.contents a.el:hover { text-decoration: underline; }
+table.markdownTable { width: 100%; margin: 14px 0 20px; border-collapse: collapse; }
+table.markdownTable th, table.markdownTable td {
+  border: 1px solid var(--border); padding: 8px 12px;
+  font-size: 14px; vertical-align: top; line-height: 1.5;
+}
+table.markdownTable th { color: white; background: #17455d; vertical-align: middle; }
+table.markdownTable tr:nth-child(even) td { background: var(--faint); }
+table.markdownTable tr:nth-child(odd) td { background: #fff; }
+table.markdownTable tr:hover td { background: #e5f5f2; }
+table.markdownTable td a.el { font-weight: 500; }
+pre.fragment, .textblock div.fragment {
+  color: var(--ink); background: var(--faint); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); padding: 12px 16px; line-height: 1.55; overflow: auto;
+}
+.textblock code { color: #105579; background: #eaf3f7; border-radius: 3px; padding: 1px 3px; }
+.memproto, .memdoc, h2.memtitle { box-shadow: none; }
+.memdoc { background: #fff; }
+div.dyncontent { overflow-x: auto; }
+#nav-tree { background: var(--faint); }
+#nav-tree .selected { background: #155469; text-shadow: none; }
+@media (max-width: 980px) {
+  div.contents { margin: 14px; }
+  table.markdownTable { display: block; overflow-x: auto; }
+  table.markdownTable td, table.markdownTable th { padding: 6px 8px; }
+}
+#nav-tree .item { display: flex; align-items: flex-start; padding: 4px 8px 4px 0; }
+#nav-tree .item > :first-child { flex: 0 0 auto; }
+#nav-tree .label { font-size: 13px; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+#nav-tree .label a { display: inline-block; }
+#nav-sync { top: 8px !important; }

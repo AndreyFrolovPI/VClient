@@ -1,0 +1,7 @@
+client
+/build/
+result.bin
+vclient.conf
+server_static*
+*.tmp
+/docs/html/

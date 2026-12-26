@@ -1,0 +1,54 @@
+# Запуск из каталога VClient командой make docs.
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "VClient"
+PROJECT_NUMBER         = "Вариант 16"
+PROJECT_BRIEF          = "Сетевой клиент для обработки целочисленных векторов"
+OUTPUT_LANGUAGE        = Russian
+OUTPUT_DIRECTORY       = docs
+INPUT_ENCODING         = UTF-8
+INPUT                  = docs/guide.dox include src tests/README.md tests/functional/README.md
+FILE_PATTERNS          = *.h *.cpp *.dox *.md
+RECURSIVE              = YES
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = .
+STRIP_FROM_INC_PATH    = include
+MARKDOWN_SUPPORT       = YES
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES   = YES
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = YES
+SORT_MEMBER_DOCS       = NO
+
+# Clang различает метод NetworkClient::connect и системную функцию ::connect.
+# Makefile указывает каталог стандартных заголовков установленного компилятора.
+CLANG_ASSISTED_PARSING = YES
+CLANG_OPTIONS          = -std=c++17 -Iinclude $(VCLIENT_SYSTEM_HEADERS)
+
+# Не скрывать ошибки в описании параметров и пропущенные комментарии.
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+
+# Справочник открывается локально, без веб-сервера.
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = LIGHT
+HTML_EXTRA_STYLESHEET  = docs/style.css
+GENERATE_TREEVIEW      = YES
+TREEVIEW_WIDTH         = 295
+SEARCHENGINE           = YES
+GENERATE_LATEX         = NO
+
+# Графы вызовов и ссылки на исходный код. Для диаграмм нужен Graphviz.
+CALL_GRAPH             = YES
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+DOT_NUM_THREADS        = 2
+INCLUDE_GRAPH          = NO
+INCLUDED_BY_GRAPH      = NO
+DIRECTORY_GRAPH        = NO
+COLLABORATION_GRAPH    = NO
